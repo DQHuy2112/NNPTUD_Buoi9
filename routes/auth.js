@@ -18,7 +18,8 @@ router.post('/register', async function (req, res, next) {
         "69a5462f086d74c9e772b804"
     )
     res.send({
-        message: "dang ki thanh cong"
+        message: "dang ki thanh cong",
+        userId: newUser.id
     })
 });
 router.post('/login', async function (req, res, next) {
@@ -35,7 +36,10 @@ router.post('/login', async function (req, res, next) {
             maxAge: 60 * 60 * 1000,
             httpOnly: true
         });
-        res.send(token)
+        res.send({
+            token: token,
+            userId: result.id
+        })
     } else {
         res.status(404).send({ message: "sai THONG TIN DANG NHAP" })
     }
